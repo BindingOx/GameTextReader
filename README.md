@@ -19,6 +19,8 @@ As a person with dyslexia, I wanted a program to read text in video games aloud.
 - **Layout System**: Save and load your area configurations for different games
 - **Freeze Screen**: Pause your screen when selecting areas for easier setup
 - **Debug Console**: Monitor the program's operation and view processed images
+- **Minimize to Tray** *(Windows)*: Minimizing sends the app to the system tray. Click the tray icon to restore it, or right-click for Restore and Exit.
+- **Update & Restart**: The update popup can download the latest release, reapply this fork's tray and patcher changes, and restart automatically.
 
 ## ⚙️ Requirements
 - [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) must be installed and properly configured on your system.
@@ -36,6 +38,22 @@ Most users should just grab the compiled `.exe` from the Releases page above - P
 ```bash
 pip install -r requirements.txt
 ```
+
+## 🔧 Tray & Auto-Update Patcher (Fork Additions)
+
+This fork keeps minimize-to-tray and a self-reapplying patcher on top of the upstream GameTextReader source.
+
+- **Minimize to tray**: Requires Windows. The tray icon restores the window on left-click; right-click opens Restore and Exit.
+- **Update & restart**: When an update is available, click **Update & restart** in the update popup. The patcher downloads the latest upstream release source, reapplies the tray integration and update button, then restarts.
+  - Running from source: restarts `main.py` with the patched source.
+  - Running the built EXE: rebuilds `GameTextReader.exe` using `.venv` and `tools/build_exe.py`, then relaunches it. Keep both in the project folder for self-rebuilds to work.
+- **Manual patch**: After manually updating the source, reapply the local changes with:
+
+```bash
+python gametextreader/patcher.py patch --root .
+```
+
+The fork-specific files are `gametextreader/tray.py`, `gametextreader/patcher.py`, and `tools/build_exe.py`, plus the small integration hooks in `game_text_reader.py` and `update_checker.py`.
 
 ## 🗣️ Adding More High-Quality Voices
 Use the built-in Voice Manager to add different AI Voices.

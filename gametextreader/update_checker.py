@@ -16,6 +16,7 @@ from .constants import APP_NAME, APP_VERSION, GITHUB_REPO, UPDATE_SERVER_URL, SH
 from .windows.common import set_window_icon
 from .screen_capture import get_dpi_scale
 from .window_geometry import apply_window_geometry
+from .patcher import start_auto_update
 
 
 def version_tuple(v):
@@ -436,6 +437,13 @@ def show_update_popup(root, local_version, remote_version, remote_changelog, dow
         popup.destroy()
     
     ttk.Button(button_frame, text="Close", command=close_popup).pack(side='right', padx=5)
+    # >>> GameReader tray patch >>> (update button)
+    if not is_news_update:
+        def _start_update():
+            popup.destroy()
+            start_auto_update(root, remote_version, download_url)
+        ttk.Button(button_frame, text="Update & restart", command=_start_update).pack(side="right", padx=5)
+    # <<< GameReader tray patch <<<
     # Only show download button if it's a version update (not just news)
     if not is_news_update:
         ttk.Button(button_frame, text="Go to download page", command=open_github).pack(side='right', padx=5)
