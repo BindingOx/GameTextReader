@@ -59,7 +59,6 @@ from ..piper_catalog import PIPER_VOICE_CATALOG
 from ..kokoro_catalog import KOKORO_VOICES, load_voices_from_file as _kokoro_load_voices
 from ..image_processing import preprocess_image, filter_by_color
 from ..windows.common import set_window_icon, add_info_icon
-from ..tray import TraySupportMixin
 
 # Maps lang_REGION codes to short readable labels for the voice dropdown
 _PIPER_REGION_LABELS = {
@@ -269,7 +268,7 @@ def show_hotkey_conflict_warning(game_reader, hotkey, conflict_locations):
     win.deiconify()
 
 
-class GameTextReader(TraySupportMixin):
+class GameTextReader:
     def __init__(self, root):
         self.root = root
         self.root.title(f"{APP_NAME} v{APP_VERSION}")
@@ -1126,9 +1125,6 @@ class GameTextReader(TraySupportMixin):
         
         # Add this line to handle window closing with unsaved changes check
         root.protocol("WM_DELETE_WINDOW", self.on_window_close)
-        # >>> GameReader tray patch >>> (init)
-        self._init_tray(root)
-        # <<< GameReader tray patch <<<
         
         # Enable drag and drop using TkinterDnD2 when available
         if hasattr(root, 'drop_target_register'):
@@ -21140,9 +21136,6 @@ class GameTextReader(TraySupportMixin):
         "Minimal cleanup for fast shutdown - just stop voice and let process exit"
         print("Shutting down...")
         try:
-            # >>> GameReader tray patch >>> (cleanup)
-            self._stop_tray()
-            # <<< GameReader tray patch <<<
             # Stop voice player immediately - this is the main blocker
             if hasattr(self, '_uwp_player') and self._uwp_player is not None:
                 try:
